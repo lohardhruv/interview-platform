@@ -1,35 +1,61 @@
-# Live Interview AI
-![a6d97ad2-e696-4349-991d-42db7c8a9082](https://github.com/user-attachments/assets/22ea43c4-52bb-4ef3-b9b9-a6585308be2e)
+## Live Interview AI Platform
 
-## Introduction
-This is a live interview AI model that can take part in interviews in your place.
-It is a simple chatbot that can answer questions related to your resume, ask questions to the interviewer in your behalf and save them for later use. 
+AI-powered mock interview platform with:
+- 3D avatar interviewer
+- Voice in/out (Web Speech + whisper)
+- Interview analytics dashboard
+- Resume analyzer that uses your historical performance
 
-It's powered by Google Gemini 2.0 Flash and uses your own avatar model from Ready Player Me.
+This repo contains:
+- `backend/`: Node/Express + Supabase services and sockets
+- `src/`: React SPA (Vite) front-end
+- `prisma/` + `supabase-schema.sql`: database schema and docs
 
-## Setup
+## Quick start
 
-1. Install dependencies:
+1. **Install dependencies**
+
    ```bash
    npm install
+   # or
+   pnpm install
    ```
 
-2. Create a `.env` file in the root directory with the following variables:
-   ```
-   GEMINI_API_KEY=your_gemini_api_key_here
-   AZURE_SPEECH_KEY=your_azure_speech_key_here
-   AZURE_SPEECH_REGION=your_azure_speech_region_here
+2. **Environment variables**
+
+   Create `.env` in the project root (and/or `.env.local` for frontend) based on the examples in the docs. At minimum you’ll need:
+
+   - Supabase URL + anon key
+   - GROQ / LLM key for chat + analysis
+   - Any speech/whisper keys you use locally
+
+3. **Database**
+
+   - Create a Supabase project
+   - Run `supabase-schema.sql` in the SQL editor to create `interviews`, `peer_*` tables and policies
+
+4. **Run dev**
+
+   Backend:
+
+   ```bash
+   cd backend
+   npm install
+   npm run dev
    ```
 
-3. Get your Gemini API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
+   Frontend (from repo root):
 
-4. Run the development server:
    ```bash
    npm run dev
    ```
 
+5. **Models & assets**
+
+   - Place local whisper / avatar models under `public/models` as described in `PIPELINE_VISUAL.md`
+   - These large files are git-ignored; keep them local or use a model hosting bucket.
+
 ## License
 
-This project is licensed under the Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) License for non-commercial use.
-
-For commercial use, please contact me at [contact@juledz.com] to obtain a commercial license.
+This project is licensed under **CC BY-NC 4.0** for non‑commercial use.
+For commercial use, contact the author to obtain a commercial license.

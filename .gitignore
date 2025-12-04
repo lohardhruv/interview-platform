@@ -56,3 +56,9 @@ public/whisper/*
 
 # OS / misc
 Thumbs.db
+
+# Next.js (if used)
+.next
+
+# GitHub metadata (optional to keep repo clean)
+.github/
