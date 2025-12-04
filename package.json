@@ -9,12 +9,7 @@
     "dev:server": "node --watch backend/app.js",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "NODE_ENV=production node backend/app.js",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
-    "prisma:deploy": "prisma migrate deploy",
-    "prisma:seed": "node --loader ts-node/esm prisma/seed.js || node prisma/seed.js",
-    "prisma:studio": "prisma studio"
+    "start": "NODE_ENV=production node backend/app.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
